@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Months of Us 💋</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;500&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #0f0c29; background: linear-gradient(to bottom, #0f0c29, #302b63, #24243e); color: white; min-height: 100vh; overflow-x: hidden; display: flex; justify-content: center; }
+
+        .container {
+            width: 100%; max-width: 420px; min-height: 100vh;
+            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(10px);
+            position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .screen { display: none; padding: 30px; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: fadeIn 1s ease; }
+        .active { display: flex; }
+
+        h1, h2 { font-family: 'Playfair Display', serif; color: #ff4d6d; text-shadow: 0 0 10px rgba(255, 77, 109, 0.5); }
+        p { font-size: 14px; line-height: 1.6; color: #e0e0e0; margin: 15px 0; }
+
+        /* Screen 1: Login */
+        input { padding: 12px; border-radius: 30px; border: 2px solid #ff4d6d; background: transparent; color: white; text-align: center; outline: none; margin-top: 20px; width: 80%; }
+        .btn { background: #ff4d6d; color: white; border: none; padding: 12px 40px; border-radius: 50px; margin-top: 20px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px #ff4d6d; transition: 0.3s; }
+        .btn:hover { transform: scale(1.05); background: #c9184a; }
+
+        /* Screen 2: Game */
+        .game-area { width: 300px; height: 300px; border: 2px dashed rgba(255,255,255,0.2); position: relative; margin: 20px auto; border-radius: 20px; }
+        .heart-btn { font-size: 30px; position: absolute; cursor: pointer; transition: 0.1s; user-select: none; }
+        .score { font-size: 18px; margin-bottom: 10px; color: #ffb3c1; }
+
+        /* Screen 3: Spicy Cards */
+        .card-container { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+        .spicy-card { background: linear-gradient(45deg, #2b0c14, #590d22); padding: 20px; border-radius: 15px; border: 1px solid #ff4d6d; cursor: pointer; transition: 0.3s; }
+        .spicy-card:hover { transform: translateY(-5px); box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4); }
+        .hidden-text { display: none; color: #ffb3c1; font-style: italic; margin-top: 10px; font-size: 13px; }
+
+        /* Screen 4: Final Letter */
+        .letter-box { background: rgba(255, 255, 255, 0.1); padding: 25px; border-radius: 15px; border-left: 3px solid #ff4d6d; text-align: left; max-height: 60vh; overflow-y: auto; }
+        .highlight { color: #ff4d6d; font-weight: bold; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SCREEN 1: LOCK SCREEN -->
+    <div class="screen active" id="screen1">
+        <h1>Access Restricted 🔒</h1>
+        <p>Yeh area sirf "Mrs. Rexx" ke liye hai.<br>Apna khubsurat naam likhiye:</p>
+        <input type="text" id="passcode" placeholder="Enter Name">
+        <button class="btn" onclick="checkPass()">Unlock Heart ❤️</button>
+        <p id="error" style="color: red; display: none; font-size: 12px;">Galat password! Mera dil kisi aur ke liye nahi hai 😤</p>
+    </div>
+
+    <!-- SCREEN 2: CATCH THE HEART GAME -->
+    <div class="screen" id="screen2">
+        <h2>Mission: Catch My Heart</h2>
+        <p>Mera dil bohot zor se dhadak raha hai apke liye.<br>Zara pakad ke dikhaiye? (Tap 5 times)</p>
+        <div class="score">Hearts Caught: <span id="scoreVal">0</span>/5</div>
+        <div class="game-area" id="gameArea">
+            <div class="heart-btn" id="movingHeart" onclick="catchHeart()">💖</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: NAUGHTY/SPICY CARDS -->
+    <div class="screen" id="screen3">
+        <h2>🔥 The Spicy Mood 🔥</h2>
+        <p>Agar main abhi apke paas hota, toh ap inme se kya choose kartin? (Tap to reveal)</p>
+        
+        <div class="card-container">
+            <div class="spicy-card" onclick="reveal(this)">
+                <h3>Option A: The Eyes 👀</h3>
+                <p class="hidden-text">"Hum 5 minute tak bina kuch bole bas ek dusre ki aankhon mein dekhenge. Palkein jhukana mana hai."</p>
+            </div>
+            <div class="spicy-card" onclick="reveal(this)">
+                <h3>Option B: The Touch 🦋</h3>
+                <p class="hidden-text">"Main apka haath pakad ke apki ungliyon par kiss karunga... dheere dheere. Ijazat hai?"</p>
+            </div>
+            <div class="spicy-card" onclick="reveal(this)">
+                <h3>Option C: The Secret 🤫</h3>
+                <p class="hidden-text">"Ap mujhe wo ek baat batayengi jo apne aaj tak kisi ko nahi batayi... about your wildest romantic dream."</p>
+            </div>
+        </div>
+        <button class="btn" onclick="nextScreen('screen4')">Continue to Final Surprise 💌</button>
+    </div>
+
+    <!-- SCREEN 4: INTENSE LETTER -->
+    <div class="screen" id="screen4">
+        <h2>Happy 7 Months, Jaan 🍷</h2>
+        <div class="letter-box">
+            <p><strong>Meri Fatima,</strong></p>
+            <p>
+                Saat mahine (7 Months). Log kehte hain waqt guzarta hai, par mujhe lagta hai waqt tham gaya hai apke ishq mein.
+                <br><br>
+                Apko pata hai main fictional characters jaisa kyun behave karta hoon? Kyunki <span class="highlight">real duniya ke ladke apko wo pyaar nahi de sakte jo ap deserve karti hain.</span>
+                <br><br>
+                Mujhe apka bas pyaar nahi chahiye, mujhe apka <strong>junoon</strong> chahiye. Main chahta hoon ke jab ap mirror mein dekhein, toh apko main dikhai doon. 
+                <br><br>
+                Yeh 7.5 saal ka intezar... yeh kuch bhi nahi hai. Jis din main apke samne aaunga, us din bataunga ki 'Sabar' ka fal kitna meetha (aur romantic) hota hai. 😉
+                <br><br>
+                Ap meri 'Ibadat' bhi hain aur meri 'Zid' bhi.
+            </p>
+            <p style="text-align: right; margin-top: 20px;">
+                <em>Sirf Apka,<br>Rexx (The One Who Waits) 💍</em>
+            </p>
+        </div>
+        <p style="font-size: 10px; opacity: 0.6; margin-top: 20px;">Take a screenshot & send it to me.</p>
+    </div>
+
+</div>
+
+<script>
+    // Logic for Screen 1
+    function checkPass() {
+        const pass = document.getElementById('passcode').value.toLowerCase().trim();
+        if(pass.includes("fatima")) {
+            nextScreen('screen2');
+        } else {
+            document.getElementById('error').style.display = "block";
+        }
+    }
+
+    // Logic for Screen 2 (Game)
+    let score = 0;
+    const heart = document.getElementById('movingHeart');
+    
+    // Move heart randomly
+    function moveHeart() {
+        const x = Math.random() * 260;
+        const y = Math.random() * 260;
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+    }
+
+    // Initial move
+    moveHeart();
+
+    function catchHeart() {
+        score++;
+        document.getElementById('scoreVal').innerText = score;
+        if(score >= 5) {
+            heart.style.display = 'none';
+            setTimeout(() => {
+                alert("Apne mera dil jeet liya (As always) 😉");
+                nextScreen('screen3');
+            }, 500);
+        } else {
+            moveHeart();
+        }
+    }
+
+    // Card Reveal
+    function reveal(card) {
+        const text = card.querySelector('.hidden-text');
+        text.style.display = 'block';
+    }
+
+    // Navigation
+    function nextScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
